@@ -64,26 +64,26 @@ export const PICKER_GROUPS = Object.freeze([
 
 export const zenCatalog = {
   // ── Intelligence ──────────────────────────────────────────────────────
-  'enso':             { fullName: 'Enso — Adaptive Routing', description: 'Adaptive intelligence router that selects the optimal model per task, latency, and cost budget.', features: ['Adaptive routing', 'Multi-model orchestration', 'Automatic fallback'], tier: 'pro', context: 262144, specs: { params: 'Router', arch: 'Adaptive Router' }, generation: 'enso', category: 'router', pickerGroup: 'intelligence', availability: 'remote', hiddenInPicker: false, endpoint: '/v1/chat/completions' },
-  'kai':              { fullName: 'Kai — Decision Intelligence', description: "Hanzo's decision model. Answers typed questions about a state (choice, noul, score) with calibrated distributions instead of generated text. Each option is encoded alone and scored against the state, so the answer does not depend on option order.", features: ['choice · noul · score', 'Calibrated distributions', 'Multilingual', 'No generated tokens'], specs: { params: 'N/A', arch: 'Encoder + per-option scoring' }, generation: 'kai', category: 'decision', pickerGroup: 'intelligence', availability: 'remote', hiddenInPicker: false, endpoint: '/v1/decisions' },
+  'enso':             { fullName: 'Enso — Adaptive Routing', description: 'Adaptive intelligence router that selects the optimal model per task, latency, and cost budget.', features: ['Adaptive routing', 'Multi-model orchestration', 'Automatic fallback'], tier: 'pro', context: 262144, specs: { params: 'Router', arch: 'Adaptive Router' }, architecture: 'Adaptive-Router', revision: 'v1', checksum: null, hfRepo: null, license: 'Hanzo-API', capabilities: ['chat', 'code', 'vision', 'media', 'routing'], generation: 'enso', category: 'router', pickerGroup: 'intelligence', availability: 'remote', hiddenInPicker: false, endpoint: '/v1/chat/completions' },
+  'kai':              { fullName: 'Kai — Decision Intelligence', description: "Hanzo's decision model. Answers typed questions about a state (choice, noul, score) with calibrated distributions instead of generated text. Each option is encoded alone and scored against the state, so the answer does not depend on option order.", features: ['choice · noul · score', 'Calibrated distributions', 'Multilingual', 'No generated tokens'], specs: { params: 'N/A', arch: 'Encoder + per-option scoring' }, architecture: 'Encoder-PerOption-Scorer', revision: 'v1', checksum: null, hfRepo: null, license: 'Hanzo-API', capabilities: ['decision', 'choice', 'noul', 'score'], generation: 'kai', category: 'decision', pickerGroup: 'intelligence', availability: 'remote', hiddenInPicker: false, endpoint: '/v1/decisions' },
 
   // ── Zen · Flagship (35B-A3B) ──────────────────────────────────────────
-  'zen7':             { fullName: 'Zen 7 — General Intelligence', description: 'Flagship 35B-A3B MoE model for general intelligence, reasoning, and multi-domain tasks.', features: ['262K context window', '35B total · 3B active MoE', 'General intelligence'], tier: 'pro', context: 262144, specs: { params: '35B (3B active)', arch: 'MoE 35B-A3B' }, generation: 'zen7', category: 'chat', pickerGroup: 'zen-flagship', availability: 'remote', hfRepo: 'zenlm/zen7', hfMirror: 'hanzoai/zen7', hiddenInPicker: false },
-  'zen7-coder':       { fullName: 'Zen 7 Coder — Agentic Software Engineering', description: 'Flagship 35B-A3B MoE model trained for agentic software engineering, repository-scale editing, and tool use.', features: ['262K context window', '35B total · 3B active MoE', 'Agentic software engineering'], tier: 'pro', context: 262144, specs: { params: '35B (3B active)', arch: 'MoE 35B-A3B' }, generation: 'zen7', category: 'code', pickerGroup: 'zen-flagship', availability: 'remote', hfRepo: 'zenlm/zen7-coder', hfMirror: 'hanzoai/zen7-coder', hiddenInPicker: false },
-  'zen7-cyber':       { fullName: 'Zen 7 Cyber — Security Reasoning', description: 'Flagship 35B-A3B MoE model specialized for security reasoning, vulnerability analysis, and defensive auditing.', features: ['262K context window', '35B total · 3B active MoE', 'Security reasoning'], tier: 'pro', context: 262144, specs: { params: '35B (3B active)', arch: 'MoE 35B-A3B' }, generation: 'zen7', category: 'security', pickerGroup: 'zen-flagship', availability: 'remote', hfRepo: 'zenlm/zen7-cyber', hfMirror: 'hanzoai/zen7-cyber', hiddenInPicker: false },
+  'zen7':             { fullName: 'Zen 7 — General Intelligence', description: 'Flagship 35B-A3B MoE model for general intelligence, reasoning, and multi-domain tasks.', features: ['262K context window', '35B total · 3B active MoE', 'General intelligence'], tier: 'pro', context: 262144, specs: { params: '35B (3B active)', arch: 'MoE 35B-A3B' }, architecture: 'MoE-35B-A3B', revision: 'main', checksum: null, hfRepo: 'zenlm/zen7', hfMirror: 'hanzoai/zen7', license: 'Apache-2.0', capabilities: ['chat', 'code', 'reasoning', 'tool-use'], generation: 'zen7', category: 'chat', pickerGroup: 'zen-flagship', availability: 'remote', hiddenInPicker: false },
+  'zen7-coder':       { fullName: 'Zen 7 Coder — Agentic Software Engineering', description: 'Flagship 35B-A3B MoE model trained for agentic software engineering, repository-scale editing, and tool use.', features: ['262K context window', '35B total · 3B active MoE', 'Agentic software engineering'], tier: 'pro', context: 262144, specs: { params: '35B (3B active)', arch: 'MoE 35B-A3B' }, architecture: 'MoE-35B-A3B', revision: 'main', checksum: null, hfRepo: 'zenlm/zen7-coder', hfMirror: 'hanzoai/zen7-coder', license: 'Apache-2.0', capabilities: ['chat', 'code', 'agentic-engineering', 'tool-use'], generation: 'zen7', category: 'code', pickerGroup: 'zen-flagship', availability: 'remote', hiddenInPicker: false },
+  'zen7-cyber':       { fullName: 'Zen 7 Cyber — Security Reasoning', description: 'Flagship 35B-A3B MoE model specialized for security reasoning, vulnerability analysis, and defensive auditing.', features: ['262K context window', '35B total · 3B active MoE', 'Security reasoning'], tier: 'pro', context: 262144, specs: { params: '35B (3B active)', arch: 'MoE 35B-A3B' }, architecture: 'MoE-35B-A3B', revision: 'main', checksum: null, hfRepo: 'zenlm/zen7-cyber', hfMirror: 'hanzoai/zen7-cyber', license: 'Apache-2.0', capabilities: ['chat', 'code', 'security', 'reasoning'], generation: 'zen7', category: 'security', pickerGroup: 'zen-flagship', availability: 'remote', hiddenInPicker: false },
 
   // ── Zen · Edge (Zen 6 Nano — local & edge inference) ──────────────────
-  'zen6-nano-2b':     { fullName: 'Zen 6 Nano 2B — Ultra-Compact Edge', description: 'Ultra-compact 2B open-weight model for on-device, mobile, and edge inference.', features: ['128K context window', '2B parameters', 'Local & edge inference', 'Open weights'], tier: 'starter', context: 128000, specs: { params: '2B', arch: 'Dense' }, generation: 'zen6', category: 'chat', pickerGroup: 'zen-edge', availability: 'downloadable', hfRepo: 'zenlm/zen6-nano-2b', hfMirror: 'hanzoai/zen6-nano-2b', hiddenInPicker: false },
-  'zen6-nano-4b':     { fullName: 'Zen 6 Nano 4B — Balanced Edge', description: 'Balanced 4B open-weight model for fast local private AI on laptops and workstations.', features: ['128K context window', '4B parameters', 'Local & edge inference', 'Open weights'], tier: 'starter', context: 128000, specs: { params: '4B', arch: 'Dense' }, generation: 'zen6', category: 'chat', pickerGroup: 'zen-edge', availability: 'downloadable', hfRepo: 'zenlm/zen6-nano-4b', hfMirror: 'hanzoai/zen6-nano-4b', hiddenInPicker: false },
-  'zen6-nano-9b':     { fullName: 'Zen 6 Nano 9B — High-Capability Local', description: 'High-capability 9B open-weight model for private local coding and reasoning on Apple Silicon and GPUs.', features: ['128K context window', '9B parameters', 'Local & edge inference', 'Open weights'], tier: 'starter', context: 128000, specs: { params: '9B', arch: 'Dense' }, generation: 'zen6', category: 'chat', pickerGroup: 'zen-edge', availability: 'downloadable', hfRepo: 'zenlm/zen6-nano-9b', hfMirror: 'hanzoai/zen6-nano-9b', hiddenInPicker: false },
-  'zen6-nano':        { fullName: 'Zen 6 Nano — Edge Default', description: 'Default Zen 6 Nano edge model for local private AI inference.', features: ['128K context window', '4B parameters', 'Local & edge inference', 'Open weights'], tier: 'starter', context: 128000, specs: { params: '4B', arch: 'Dense' }, generation: 'zen6', category: 'chat', pickerGroup: 'zen-edge', availability: 'downloadable', hfRepo: 'zenlm/zen6-nano-4b', hfMirror: 'hanzoai/zen6-nano-4b', hiddenInPicker: false },
+  'zen6-nano-2b':     { fullName: 'Zen 6 Nano 2B — Ultra-Compact Edge', description: 'Ultra-compact 2B open-weight model for on-device, mobile, and edge inference.', features: ['128K context window', '2B parameters', 'Local & edge inference', 'Open weights'], tier: 'starter', context: 128000, specs: { params: '2B', arch: 'Dense' }, architecture: 'Dense-2B', revision: 'main', checksum: null, hfRepo: 'zenlm/zen6-nano-2b', hfMirror: 'hanzoai/zen6-nano-2b', license: 'Apache-2.0', capabilities: ['chat', 'code', 'local', 'edge'], generation: 'zen6', category: 'chat', pickerGroup: 'zen-edge', availability: 'downloadable', hiddenInPicker: false },
+  'zen6-nano-4b':     { fullName: 'Zen 6 Nano 4B — Balanced Edge', description: 'Balanced 4B open-weight model for fast local private AI on laptops and workstations.', features: ['128K context window', '4B parameters', 'Local & edge inference', 'Open weights'], tier: 'starter', context: 128000, specs: { params: '4B', arch: 'Dense' }, architecture: 'Dense-4B', revision: 'main', checksum: null, hfRepo: 'zenlm/zen6-nano-4b', hfMirror: 'hanzoai/zen6-nano-4b', license: 'Apache-2.0', capabilities: ['chat', 'code', 'local', 'edge'], generation: 'zen6', category: 'chat', pickerGroup: 'zen-edge', availability: 'downloadable', hiddenInPicker: false },
+  'zen6-nano-9b':     { fullName: 'Zen 6 Nano 9B — High-Capability Local', description: 'High-capability 9B open-weight model for private local coding and reasoning on Apple Silicon and GPUs.', features: ['128K context window', '9B parameters', 'Local & edge inference', 'Open weights'], tier: 'starter', context: 128000, specs: { params: '9B', arch: 'Dense' }, architecture: 'Dense-9B', revision: 'main', checksum: null, hfRepo: 'zenlm/zen6-nano-9b', hfMirror: 'hanzoai/zen6-nano-9b', license: 'Apache-2.0', capabilities: ['chat', 'code', 'reasoning', 'local', 'edge'], generation: 'zen6', category: 'chat', pickerGroup: 'zen-edge', availability: 'downloadable', hiddenInPicker: false },
+  'zen6-nano':        { fullName: 'Zen 6 Nano — Edge Default', description: 'Default Zen 6 Nano edge model for local private AI inference.', features: ['128K context window', '4B parameters', 'Local & edge inference', 'Open weights'], tier: 'starter', context: 128000, specs: { params: '4B', arch: 'Dense' }, architecture: 'Dense-4B', revision: 'main', checksum: null, hfRepo: 'zenlm/zen6-nano-4b', hfMirror: 'hanzoai/zen6-nano-4b', license: 'Apache-2.0', capabilities: ['chat', 'code', 'local', 'edge'], generation: 'zen6', category: 'chat', pickerGroup: 'zen-edge', availability: 'downloadable', hiddenInPicker: false },
 
   // ── Historical Zen 6 Flagship IDs (pinned backwards compatibility only) ─
   // Kept resolvable with their exact historical weight refs; never silently substituted with Zen 7.
-  'zen6':             { fullName: 'Zen 6 — Historical Flagship', description: 'Pinned historical Zen 6 flagship model retained for backwards-compatible API callers.', features: ['262K context window', 'Pinned historical weights'], tier: 'ultra', context: 262144, specs: { params: 'Historical Zen 6', arch: 'MoE' }, generation: 'zen6', category: 'chat', availability: 'remote', hfRepo: 'zenlm/zen6', hfMirror: 'hanzoai/zen6', deprecated: true, hiddenInPicker: true, preservePinned: true, replacedBy: 'zen7' },
-  'zen6-max':         { fullName: 'Zen 6 Max — Historical Flagship', description: 'Pinned historical Zen 6 Max model retained for backwards-compatible API callers.', features: ['262K context window', 'Pinned historical weights'], tier: 'ultra max', context: 262144, specs: { params: 'Historical Zen 6 Max', arch: 'MoE' }, generation: 'zen6', category: 'chat', availability: 'remote', hfRepo: 'zenlm/zen6-max', hfMirror: 'hanzoai/zen6-max', deprecated: true, hiddenInPicker: true, preservePinned: true, replacedBy: 'zen7' },
-  'zen6-coder':       { fullName: 'Zen 6 Coder — Historical Code', description: 'Pinned historical Zen 6 Coder model retained for backwards-compatible API callers.', features: ['262K context window', 'Pinned historical weights'], tier: 'ultra', context: 262144, specs: { params: 'Historical Zen 6 Coder', arch: 'MoE' }, generation: 'zen6', category: 'code', availability: 'remote', hfRepo: 'zenlm/zen6-coder', hfMirror: 'hanzoai/zen6-coder', deprecated: true, hiddenInPicker: true, preservePinned: true, replacedBy: 'zen7-coder' },
-  'zen6-flash':       { fullName: 'Zen 6 Flash — Historical Fast', description: 'Pinned historical Zen 6 Flash model retained for backwards-compatible API callers.', features: ['128K context window', 'Pinned historical weights'], tier: 'pro', context: 128000, specs: { params: 'Historical Zen 6 Flash', arch: 'Dense' }, generation: 'zen6', category: 'chat', availability: 'remote', hfRepo: 'zenlm/zen6-flash', hfMirror: 'hanzoai/zen6-flash', deprecated: true, hiddenInPicker: true, preservePinned: true, replacedBy: 'zen6-nano-4b' },
+  'zen6':             { fullName: 'Zen 6 — Historical Flagship', description: 'Pinned historical Zen 6 flagship model retained for backwards-compatible API callers.', features: ['262K context window', 'Pinned historical weights'], tier: 'ultra', context: 262144, specs: { params: 'Historical Zen 6', arch: 'MoE' }, architecture: 'MoE-Zen6', revision: 'pinned-zen6', checksum: null, hfRepo: 'zenlm/zen6', hfMirror: 'hanzoai/zen6', license: 'Apache-2.0', capabilities: ['chat', 'code', 'reasoning'], generation: 'zen6', category: 'chat', availability: 'remote', deprecated: true, hiddenInPicker: true, preservePinned: true, replacedBy: 'zen7' },
+  'zen6-max':         { fullName: 'Zen 6 Max — Historical Flagship', description: 'Pinned historical Zen 6 Max model retained for backwards-compatible API callers.', features: ['262K context window', 'Pinned historical weights'], tier: 'ultra max', context: 262144, specs: { params: 'Historical Zen 6 Max', arch: 'MoE' }, architecture: 'MoE-Zen6-Max', revision: 'pinned-zen6-max', checksum: null, hfRepo: 'zenlm/zen6-max', hfMirror: 'hanzoai/zen6-max', license: 'Apache-2.0', capabilities: ['chat', 'code', 'vision', 'reasoning'], generation: 'zen6', category: 'chat', availability: 'remote', deprecated: true, hiddenInPicker: true, preservePinned: true, replacedBy: 'zen7' },
+  'zen6-coder':       { fullName: 'Zen 6 Coder — Historical Code', description: 'Pinned historical Zen 6 Coder model retained for backwards-compatible API callers.', features: ['262K context window', 'Pinned historical weights'], tier: 'ultra', context: 262144, specs: { params: 'Historical Zen 6 Coder', arch: 'MoE' }, architecture: 'MoE-Zen6-Coder', revision: 'pinned-zen6-coder', checksum: null, hfRepo: 'zenlm/zen6-coder', hfMirror: 'hanzoai/zen6-coder', license: 'Apache-2.0', capabilities: ['chat', 'code'], generation: 'zen6', category: 'code', availability: 'remote', deprecated: true, hiddenInPicker: true, preservePinned: true, replacedBy: 'zen7-coder' },
+  'zen6-flash':       { fullName: 'Zen 6 Flash — Historical Fast', description: 'Pinned historical Zen 6 Flash model retained for backwards-compatible API callers.', features: ['128K context window', 'Pinned historical weights'], tier: 'pro', context: 128000, specs: { params: 'Historical Zen 6 Flash', arch: 'Dense' }, architecture: 'Dense-Zen6-Flash', revision: 'pinned-zen6-flash', checksum: null, hfRepo: 'zenlm/zen6-flash', hfMirror: 'hanzoai/zen6-flash', license: 'Apache-2.0', capabilities: ['chat', 'code'], generation: 'zen6', category: 'chat', availability: 'remote', deprecated: true, hiddenInPicker: true, preservePinned: true, replacedBy: 'zen6-nano-4b' },
 
   // Zen4 Generation
   'zen4':             { fullName: 'Zen4 — Flagship', description: 'Flagship MoE model for complex reasoning and multi-domain tasks.', features: ['202K context window', 'Flagship intelligence', '100+ languages'], tier: 'ultra max', context: 202000, specs: { params: '744B (40B active)', arch: 'MoE' }, generation: 'zen4', category: 'chat', availability: 'remote' },
@@ -195,6 +195,43 @@ async function fetchGateway() {
   }
 }
 
+function defaultCapabilitiesFor(meta) {
+  if (Array.isArray(meta.capabilities) && meta.capabilities.length > 0) return meta.capabilities
+  switch (meta.category) {
+    case 'code': return ['chat', 'code']
+    case 'security': return ['chat', 'code', 'security']
+    case 'vision': return ['chat', 'vision']
+    case 'multimodal': return ['chat', 'vision', 'media']
+    case 'embedding': return ['embedding']
+    case 'reranking': return ['reranking']
+    case 'audio': return ['speech']
+    case 'safety': return ['guard']
+    case 'image': return ['image']
+    case 'decision': return ['decision']
+    case 'router': return ['chat', 'code', 'vision', 'media', 'routing']
+    default: return ['chat']
+  }
+}
+
+function normalizeZenEntry(id, meta, status) {
+  return {
+    id,
+    name: meta.fullName || id,
+    ...meta,
+    architecture: meta.architecture || meta.specs?.arch || 'Transformer',
+    revision: meta.revision || 'main',
+    checksum: meta.checksum ?? null,
+    hfRepo: meta.hfRepo ?? null,
+    license: meta.license || 'Apache-2.0',
+    capabilities: defaultCapabilitiesFor(meta),
+    availability: meta.availability || 'remote',
+    deprecated: Boolean(meta.deprecated),
+    hiddenInPicker: Boolean(meta.hiddenInPicker),
+    provider: 'Hanzo',
+    status,
+  }
+}
+
 /**
  * Build Zen model entries by merging gateway-discovered models with catalog metadata.
  * Models in gateway but not in catalog still appear (minimal info).
@@ -210,31 +247,15 @@ export function buildZenModels(enabledIds) {
     seen.add(id)
     const meta = zenCatalog[id]
     if (meta) {
-      zenModels.push({
-        id,
-        name: meta.fullName || id,
-        ...meta,
-        availability: meta.availability || 'remote',
-        deprecated: Boolean(meta.deprecated),
-        hiddenInPicker: Boolean(meta.hiddenInPicker),
-        provider: 'Hanzo',
-        status: meta.deprecated ? 'deprecated' : 'available',
-      })
+      zenModels.push(normalizeZenEntry(id, meta, meta.deprecated ? 'deprecated' : 'available'))
     } else {
       // Gateway has it but no catalog entry — still serve it (minimal)
       console.warn(`[sync] Model ${id} in gateway but not in catalog — serving minimal`)
-      zenModels.push({
-        id,
-        name: id,
+      zenModels.push(normalizeZenEntry(id, {
         fullName: id,
         description: `Zen model: ${id}`,
         features: [],
         tier: 'pro',
-        provider: 'Hanzo',
-        status: 'available',
-        availability: 'remote',
-        deprecated: false,
-        hiddenInPicker: false,
         generation: id.startsWith('zen7')
           ? 'zen7'
           : id.startsWith('zen6')
@@ -245,7 +266,8 @@ export function buildZenModels(enabledIds) {
                 ? 'zen3'
                 : 'foundation',
         category: 'chat',
-      })
+        availability: 'remote',
+      }, 'available'))
     }
   }
 
@@ -253,29 +275,11 @@ export function buildZenModels(enabledIds) {
   for (const [id, meta] of Object.entries(zenCatalog)) {
     if (seen.has(id)) continue
     if (meta.contactSales) {
-      zenModels.push({
-        id,
-        name: meta.fullName || id,
-        ...meta,
-        availability: meta.availability || 'remote',
-        deprecated: Boolean(meta.deprecated),
-        hiddenInPicker: Boolean(meta.hiddenInPicker),
-        provider: 'Hanzo',
-        status: 'contact-sales',
-      })
+      zenModels.push(normalizeZenEntry(id, meta, 'contact-sales'))
     } else if (meta.preservePinned) {
       // Pinned historical Zen 6 flagship IDs stay resolvable for backwards compatibility,
       // hidden from default pickers and never silently substituted with incompatible weights.
-      zenModels.push({
-        id,
-        name: meta.fullName || id,
-        ...meta,
-        availability: meta.availability || 'remote',
-        deprecated: true,
-        hiddenInPicker: true,
-        provider: 'Hanzo',
-        status: 'deprecated',
-      })
+      zenModels.push(normalizeZenEntry(id, { ...meta, deprecated: true, hiddenInPicker: true }, 'deprecated'))
     }
   }
 
