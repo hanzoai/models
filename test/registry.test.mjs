@@ -138,3 +138,18 @@ test('zenFamilies leads with canonical picker families', () => {
   const topFour = zenFamilies.slice(0, 4).map(f => f.id)
   assert.deepEqual(topFour, ['intelligence', 'zen-flagship', 'zen-edge', 'specialists'])
 })
+
+test('every built model records architecture, revision, checksum, hfRepo, license, capabilities, and availability', () => {
+  const built = buildZenModels(CANONICAL_GATEWAY_IDS)
+  const validAvail = new Set(AVAILABILITY_MODES)
+  for (const m of built) {
+    assert.equal(typeof m.architecture, 'string', `${m.id} must have architecture`)
+    assert.ok(m.architecture.length > 0, `${m.id} architecture must be non-empty`)
+    assert.equal(typeof m.revision, 'string', `${m.id} must have revision`)
+    assert.ok('checksum' in m, `${m.id} must expose checksum key`)
+    assert.ok('hfRepo' in m, `${m.id} must expose hfRepo key`)
+    assert.equal(typeof m.license, 'string', `${m.id} must have license`)
+    assert.ok(Array.isArray(m.capabilities) && m.capabilities.length > 0, `${m.id} must have capabilities`)
+    assert.ok(validAvail.has(m.availability), `${m.id} must have valid availability`)
+  }
+})
