@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   AVAILABILITY_MODES,
+  CANONICAL_FAMILIES,
   HISTORICAL_ZEN6_IDS,
   PICKER_GROUPS,
   zenCatalog,
@@ -139,7 +140,7 @@ test('zenFamilies leads with canonical picker families', () => {
   assert.deepEqual(topFour, ['intelligence', 'zen-flagship', 'zen-edge', 'specialists'])
 })
 
-test('every built model records architecture, revision, checksum, hfRepo, license, capabilities, and availability', () => {
+test('every built model records architecture, revision, checksum, hfRepo, license, capabilities, contextLength, backendCompatibility, and availability', () => {
   const built = buildZenModels(CANONICAL_GATEWAY_IDS)
   const validAvail = new Set(AVAILABILITY_MODES)
   for (const m of built) {
@@ -150,6 +151,16 @@ test('every built model records architecture, revision, checksum, hfRepo, licens
     assert.ok('hfRepo' in m, `${m.id} must expose hfRepo key`)
     assert.equal(typeof m.license, 'string', `${m.id} must have license`)
     assert.ok(Array.isArray(m.capabilities) && m.capabilities.length > 0, `${m.id} must have capabilities`)
+    assert.ok('contextLength' in m, `${m.id} must expose contextLength key`)
+    assert.ok(Array.isArray(m.backendCompatibility) && m.backendCompatibility.length > 0, `${m.id} must have backendCompatibility`)
     assert.ok(validAvail.has(m.availability), `${m.id} must have valid availability`)
   }
+})
+
+test('canonical families are ordered alphabetically: Enso, Kai, Zen', () => {
+  assert.deepEqual(CANONICAL_FAMILIES.map(f => f.name), ['Enso', 'Kai', 'Zen'])
+  const built = buildZenModels(CANONICAL_GATEWAY_IDS)
+  const picker = filterPickerModels(built)
+  const seenFamilies = [...new Set(picker.map(m => m.family))]
+  assert.deepEqual(seenFamilies, ['enso', 'kai', 'zen'])
 })

@@ -195,6 +195,25 @@ async function fetchGateway() {
   }
 }
 
+export const CANONICAL_FAMILIES = Object.freeze([
+  { id: 'enso', name: 'Enso', description: 'Intelligent model routing & orchestration.' },
+  { id: 'kai', name: 'Kai', description: 'Structured decision intelligence.' },
+  { id: 'zen', name: 'Zen', description: 'Zen 7 (35B-A3B flagship), Zen 6 Nano (2B/4B/9B edge), and Specialists.' },
+])
+
+function defaultBackendCompatibilityFor(meta) {
+  if (Array.isArray(meta.backendCompatibility) && meta.backendCompatibility.length > 0) {
+    return meta.backendCompatibility
+  }
+  if (meta.availability === 'downloadable' || meta.availability === 'local') {
+    return ['hanzo-engine', 'mlx', 'gguf', 'ollama', 'hanzod']
+  }
+  if (meta.category === 'decision') {
+    return ['hanzo-gateway', 'hanzo-decisions']
+  }
+  return ['hanzo-gateway', 'openai-compatible']
+}
+
 function defaultCapabilitiesFor(meta) {
   if (Array.isArray(meta.capabilities) && meta.capabilities.length > 0) return meta.capabilities
   switch (meta.category) {
@@ -214,16 +233,20 @@ function defaultCapabilitiesFor(meta) {
 }
 
 function normalizeZenEntry(id, meta, status) {
+  const family = meta.family || (id.startsWith('enso') ? 'enso' : id.startsWith('kai') ? 'kai' : 'zen')
   return {
     id,
     name: meta.fullName || id,
     ...meta,
+    family,
     architecture: meta.architecture || meta.specs?.arch || 'Transformer',
     revision: meta.revision || 'main',
     checksum: meta.checksum ?? null,
     hfRepo: meta.hfRepo ?? null,
     license: meta.license || 'Apache-2.0',
     capabilities: defaultCapabilitiesFor(meta),
+    contextLength: meta.contextLength ?? meta.context ?? null,
+    backendCompatibility: defaultBackendCompatibilityFor(meta),
     availability: meta.availability || 'remote',
     deprecated: Boolean(meta.deprecated),
     hiddenInPicker: Boolean(meta.hiddenInPicker),
