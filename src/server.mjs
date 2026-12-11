@@ -14,7 +14,7 @@
 import express from 'express'
 import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { runSync } from './sync.mjs'
+import { runSync, filterPickerModels, resolveZenModel, PICKER_GROUPS } from './sync.mjs'
 
 const PORT = process.env.PORT || 8080
 const DATA_FILE = new URL('../data/models.json', import.meta.url).pathname
@@ -94,9 +94,14 @@ app.get('/health', (req, res) => {
 app.get('/v1/models', (req, res) => {
   if (!data) return res.status(503).json({ error: 'not synced yet' })
 
-  const { category, status, generation, modality, q } = req.query
+  const { category, status, generation, modality, availability, pickerGroup, picker, q } = req.query
   let models = [...data.zenModels, ...data.thirdPartyModels]
 
+  if (picker === 'true' || picker === '1') {
+    models = filterPickerModels(models)
+  }
+  if (availability) models = models.filter(m => m.availability === availability)
+  if (pickerGroup) models = models.filter(m => m.pickerGroup === pickerGroup)
   if (category) models = models.filter(m => m.category === category)
   if (status) models = models.filter(m => m.status === status)
   if (generation) models = models.filter(m => m.generation === generation)
@@ -122,10 +127,34 @@ app.get('/v1/models', (req, res) => {
 
 app.get('/v1/models/zen', (req, res) => {
   if (!data) return res.status(503).json({ error: 'not synced yet' })
+  const { availability, pickerGroup, picker } = req.query
+  let models = data.zenModels
+  if (picker === 'true' || picker === '1') {
+    models = filterPickerModels(models)
+  }
+  if (availability) models = models.filter(m => m.availability === availability)
+  if (pickerGroup) models = models.filter(m => m.pickerGroup === pickerGroup)
   res.json({
     updated: data.updated,
-    total: data.zenModels.length,
-    models: data.zenModels,
+    total: models.length,
+    models,
+  })
+})
+
+// ── Canonical picker view ──────────────────────────────────────────────
+
+app.get('/v1/models/picker', (req, res) => {
+  if (!data) return res.status(503).json({ error: 'not synced yet' })
+  const { availability, pickerGroup } = req.query
+  const models = filterPickerModels(data.zenModels, {
+    availability: availability || null,
+    pickerGroup: pickerGroup || null,
+  })
+  res.json({
+    updated: data.updated,
+    groups: data.pickerGroups || PICKER_GROUPS,
+    total: models.length,
+    models,
   })
 })
 
@@ -177,7 +206,7 @@ app.get('/v1/models/:id', (req, res) => {
 
   const id = req.params.id.toLowerCase()
   const model =
-    data.zenModels.find(m => m.id === id || m.aliases?.includes(id)) ||
+    resolveZenModel(data.zenModels, id) ||
     data.thirdPartyModels.find(m =>
       m.id?.toLowerCase() === id ||
       m.id?.toLowerCase().endsWith('/' + id) ||
